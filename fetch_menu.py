@@ -40,7 +40,9 @@ def print_items(menu):
     # Outer loop: go through each category.
     # Inner loop: go through each item in that category's "items" list.
     # Check: 95 lines, and the first is "Beef Tostada 1 each".
-    pass
+    for category in menu["period"]["categories"]:
+        for item in category["items"]:
+            print(item["name"], item["portion"])
 
 
 # STEP 3
@@ -97,7 +99,7 @@ def main():
     print(menu["period"]["name"])
 
     # Step 2: should print 95 items
-    # print_items(menu)
+    print_items(menu)
 
     # Step 3: should print 370.0 460.0 None
     # print(parse_number("370"), parse_number("460+"), parse_number("-"))
