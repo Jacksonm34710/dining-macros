@@ -67,7 +67,12 @@ def get_nutrient(item, name):
     #
     # Special case: when "value" starts with "less than", return 0.0.
     # The menu gives "less than 1 gram" a valueNumeric of "1", which is too high.
-    pass
+    for nutrient in item["nutrients"]:
+        if nutrient["name"] == name:
+            if nutrient["value"].startswith("less than"):
+                return 0.0
+            return parse_number(nutrient["valueNumeric"])
+    return None
 
 
 # STEP 5
@@ -102,7 +107,7 @@ def main():
     print(menu["period"]["name"])
 
     # Step 2: should print 95 items
-    print_items(menu)
+    # print_items(menu)
 
     # Step 3: should print 370.0 460.0 None
     print(parse_number("370"), parse_number("460+"), parse_number("-"))
