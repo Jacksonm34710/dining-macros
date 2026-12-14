@@ -11,7 +11,7 @@ Python and Streamlit. Menus saved as JSON in data/. Hosted on Streamlit Communit
 ## Files
 - fetch_menu.py: loads a raw menu, keeps the useful parts, saves them to data/
   (live download comes later, see Data source)
-- planner.py (not created yet): scale_item, add_totals, get_remaining
+- planner.py: scale_item, add_totals, get_remaining
 - ranking.py (optional, after the planner works): sort foods by protein per calorie
 - app.py: the Streamlit page
 - tests/: tests for planner.py, and ranking.py if it gets built
@@ -56,5 +56,5 @@ Dine on Campus JSON API at apiv4.dineoncampus.com, found in the browser Network 
 
 ## Status
 Done: fetch_menu.py turns the saved lunch menu into data/clean_menu.json.
-Next step: write planner.py, starting with scale_item, which multiplies a food's
-nutrients by the number of servings.
+Next step: fill in the planner.py framework, starting with scale_item, which
+multiplies a food's nutrients by the number of servings.
