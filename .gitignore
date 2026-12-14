@@ -3,3 +3,4 @@ __pycache__/
 .env
 .idea/
 data/sample_menu.json
+data/clean_menu.json

@@ -102,7 +102,8 @@ def save_items(items, path):
     """Save the list of items to a JSON file."""
     # Use "with open(...)" in write mode ("w") and json.dump.
     # Adding indent=2 to json.dump makes the file easier to read.
-    pass
+    with open(path, "w", encoding="utf-8") as file:
+        json.dump(items, file, indent=2)
 
 
 # STEP 7 (LATER): download menus from the site.
@@ -133,7 +134,7 @@ def main():
     print(items[0])
 
     # Step 6: should create data/clean_menu.json
-    # save_items(items, OUTPUT_PATH)
+    save_items(items, OUTPUT_PATH)
 
 
 # Run main() only when this file is run directly, not when it is imported.
