@@ -51,7 +51,10 @@ def parse_number(text):
     # "370"  -> 370.0
     # "460+" -> 460.0   (remove the "+" before using float)
     # "-"    -> None    (None means unknown, which is different from 0)
-    pass
+    if text == "-":
+        return None
+    cleaned = text.replace("+", "")
+    return float(cleaned)
 
 
 # STEP 4
@@ -102,11 +105,11 @@ def main():
     print_items(menu)
 
     # Step 3: should print 370.0 460.0 None
-    # print(parse_number("370"), parse_number("460+"), parse_number("-"))
+    print(parse_number("370"), parse_number("460+"), parse_number("-"))
 
     # Step 4: should print 22.0
-    # first_item = menu["period"]["categories"][0]["items"][0]
-    # print(get_nutrient(first_item, "Protein (g)"))
+    first_item = menu["period"]["categories"][0]["items"][0]
+    print(get_nutrient(first_item, "Protein (g)"))
 
     # Step 5: should print 95, then the Beef Tostada dictionary
     # items = build_items(menu)
