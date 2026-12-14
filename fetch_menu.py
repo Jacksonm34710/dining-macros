@@ -83,7 +83,18 @@ def build_items(menu):
     #   "name", "portion", "station" (the category's name),
     #   and one key for each name in NUTRIENTS, filled using get_nutrient.
     # Append each dictionary to the list, then return the list after the loops.
-    pass
+    items = []
+    for category in menu["period"]["categories"]:
+        for item in category["items"]:
+            food = {
+                "name": item["name"],
+                "portion": item["portion"],
+                "station": category["name"],
+            }
+            for nutrient_name in NUTRIENTS:
+                food[nutrient_name] = get_nutrient(item, nutrient_name)
+            items.append(food)
+    return items
 
 
 # STEP 6
@@ -117,9 +128,9 @@ def main():
     print(get_nutrient(first_item, "Protein (g)"))
 
     # Step 5: should print 95, then the Beef Tostada dictionary
-    # items = build_items(menu)
-    # print(len(items))
-    # print(items[0])
+    items = build_items(menu)
+    print(len(items))
+    print(items[0])
 
     # Step 6: should create data/clean_menu.json
     # save_items(items, OUTPUT_PATH)
