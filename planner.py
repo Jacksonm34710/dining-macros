@@ -21,7 +21,19 @@ def scale_item(food, servings):
     # If a nutrient is None, keep it None. None * 2 raises a TypeError.
     #
     # Do not change food itself. The menu must keep its one-serving values.
-    pass
+    scaled = {
+        "name": food["name"],
+        "portion": food["portion"],
+        "station": food["station"],
+        "servings": servings,
+    }
+    for nutrient_name in NUTRIENTS:
+        value = food[nutrient_name]
+        if value is None:
+            scaled[nutrient_name] = None
+        else:
+            scaled[nutrient_name] = value * servings
+    return scaled
 
 
 # STEP 2
@@ -55,9 +67,9 @@ def main():
 
     # Step 1: should print 740.0 44.0, then 370.0
     # The 370.0 shows that the original food did not change.
-    # tostada = scale_item(foods[0], 2)
-    # print(tostada["Calories"], tostada["Protein (g)"])
-    # print(foods[0]["Calories"])
+    tostada = scale_item(foods[0], 2)
+    print(tostada["Calories"], tostada["Protein (g)"])
+    print(foods[0]["Calories"])
 
     # Step 2: should print 850.0 46.0
     # rice = scale_item(foods[1], 1)
