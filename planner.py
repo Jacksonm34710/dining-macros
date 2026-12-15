@@ -45,7 +45,15 @@ def add_totals(foods):
     # Outer loop: go through each name in NUTRIENTS. Start its total at 0.
     # Inner loop: go through each food and add its value, skipping None.
     # After the inner loop, store the total in the dictionary.
-    pass
+    totals = {}
+    for nutrient_name in NUTRIENTS:
+        total = 0
+        for food in foods:
+            value = food[nutrient_name]
+            if value is not None:
+                total += value
+        totals[nutrient_name] = total
+    return totals
 
 
 # STEP 3
@@ -72,9 +80,9 @@ def main():
     print(foods[0]["Calories"])
 
     # Step 2: should print 850.0 46.0
-    # rice = scale_item(foods[1], 1)
-    # totals = add_totals([tostada, rice])
-    # print(totals["Calories"], totals["Protein (g)"])
+    rice = scale_item(foods[1], 1)
+    totals = add_totals([tostada, rice])
+    print(totals["Calories"], totals["Protein (g)"])
 
     # Step 3: should print {'Calories': 1350.0, 'Protein (g)': 114.0}
     # targets = {"Calories": 2200, "Protein (g)": 160}
