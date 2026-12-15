@@ -6,14 +6,17 @@ servings, and see their totals and what is left. Ranking foods by protein per
 calorie is an optional extra, not the main goal. Version 1 has no login.
 
 ## Stack
-Python and Streamlit. Menus saved as JSON in data/. Hosted on Streamlit Community Cloud.
+Python back end. HTML, CSS, and JavaScript front end. Menus saved as JSON in data/.
+Not chosen yet: the Python web framework (Flask is likely) and the host.
+A custom domain is planned. Streamlit is no longer the plan.
 
 ## Files
 - fetch_menu.py: loads a raw menu, keeps the useful parts, saves them to data/
   (live download comes later, see Data source)
 - planner.py: scale_item, add_totals, get_remaining
 - ranking.py (optional, after the planner works): sort foods by protein per calorie
-- app.py: the Streamlit page
+- app.py: the web server that sends pages and runs planner.py (not started)
+- Front end files (not started): HTML, CSS, and JavaScript
 - tests/: tests for planner.py, and ranking.py if it gets built
 
 ## Data source (confirmed Dec 13, 2026)
@@ -44,6 +47,9 @@ Dine on Campus JSON API at apiv4.dineoncampus.com, found in the browser Network 
 - Fetch each menu once per day and save it, never on page load
 - Show a disclaimer: menu data can be wrong, not for allergy decisions
 - Never commit API keys or secrets
+- I write the Python: fetch_menu.py, planner.py, and the tests. Claude builds the
+  front end and explains it in short sections. Start it after planner.py works.
+- Keep the math in planner.py. The JavaScript only shows results and sends clicks.
 
 ## How to work with me
 - I am a first-year computer engineering student and want to learn.
