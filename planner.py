@@ -65,7 +65,10 @@ def get_remaining(targets, totals):
     #
     # For each name: remaining = target - total.
     # A negative result means the user went over. Keep it negative.
-    pass
+    remaining = {}
+    for name in targets:
+        remaining[name] = targets[name] - totals[name]
+    return remaining
 
 
 def main():
@@ -85,8 +88,8 @@ def main():
     print(totals["Calories"], totals["Protein (g)"])
 
     # Step 3: should print {'Calories': 1350.0, 'Protein (g)': 114.0}
-    # targets = {"Calories": 2200, "Protein (g)": 160}
-    # print(get_remaining(targets, totals))
+    targets = {"Calories": 2200, "Protein (g)": 160}
+    print(get_remaining(targets, totals))
 
 
 # Run main() only when this file is run directly, not when it is imported.
