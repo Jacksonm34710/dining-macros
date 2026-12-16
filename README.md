@@ -1,4 +1,4 @@
-# Dining Macros
+# Chomp Track
 A meal planner for UF students. See the day's dining hall menu, add foods by
 serving, and track your totals against your calorie and macro targets.
 

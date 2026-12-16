@@ -1,4 +1,7 @@
-# Dining Macros
+# Chomp Track
+
+The site's name is Chomp Track. The repository and folder are still named
+dining-macros. No logo yet: use the name as plain text.
 
 Website for UF students that shows the day's dining hall menu and helps them
 plan what to eat to hit their macro targets. Users enter targets, add foods with
